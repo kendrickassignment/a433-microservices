@@ -1,0 +1,28 @@
+﻿# Define the Docker Compose file format
+version: "3.8"
+
+services:
+  # Run the Node.js application
+  item-app:
+    image: ghcr.io/kendrickassignment/item-app:v1
+    ports:
+      # Map host port 80 to container port 8080
+      - "80:8080"
+    depends_on:
+      # Start MongoDB before the application
+      - item-db
+    # Restart the application unless it is manually stopped
+    restart: unless-stopped
+
+  # Run the MongoDB database
+  item-db:
+    image: mongo:3
+    volumes:
+      # Persist MongoDB data using a named volume
+      - app-db:/data/db
+    # Restart MongoDB unless it is manually stopped
+    restart: unless-stopped
+
+# Declare the persistent database volume
+volumes:
+  app-db:
